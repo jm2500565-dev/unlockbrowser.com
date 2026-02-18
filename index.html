@@ -43,8 +43,14 @@
   }
 }
 </script>
+<script>
+    // Shim to prevent "process is not defined" errors on static hosts
+    window.process = window.process || { env: { API_KEY: "" } };
+</script>
 </head>
 <body>
     <div id="root"></div>
+    <!-- Entry point script for the application -->
+    <script type="module" src="./index.tsx"></script>
 </body>
 </html>
